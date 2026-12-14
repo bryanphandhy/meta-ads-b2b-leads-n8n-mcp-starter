@@ -1,0 +1,14 @@
+[project]
+name = "apify-meta-ads-b2b-leads-mcp"
+version = "1.0.0"
+description = "MIT MCP Server & n8n Starter Kit chaining Meta Ad Library Winning Ads (EU DSA Reach) into MX-Verified B2B Website Leads"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+apify-meta-b2b-mcp = "mcp.apify_meta_b2b_mcp:mcp.run"
