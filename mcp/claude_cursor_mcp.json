@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-meta-ads-and-b2b-leads": {
+      "url": "https://mcp.apify.com/?actors=contemporary_bluesky/meta-ad-library-winning-ads-scraper,contemporary_bluesky/b2b-website-leads-contact-enricher",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
