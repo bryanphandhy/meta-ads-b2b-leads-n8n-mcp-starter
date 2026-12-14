@@ -31,7 +31,7 @@ def api(method: str, url: str, body: dict | None = None):
 print(f"[1/2] Running Meta Winning Ads Scraper for {QUERY!r} ({COUNTRY}, maxAds={MAX_ADS})...")
 run1 = api(
     "POST",
-    "https://api.apify.com/v2/acts/contemporary_bluesky~meta-ad-library-winning-ads-scraper/runs?memory=256",
+    "https://api.apify.com/v2/acts/apexfetch~meta-ad-library-winning-ads-scraper/runs?memory=256",
     {
         "query": QUERY,
         "country": COUNTRY,
@@ -49,12 +49,12 @@ if run1["status"] != "SUCCEEDED":
     raise SystemExit(f"Meta Ads run failed: {run1['status']}")
 
 signed_url = run1["output"]["winningAds"]
-print("    -> Done! Chaining signed dataset into B2B Leads Enricher...")
+print(f"    -> Done! Chaining signed dataset into B2B Leads Enricher...")
 
 # Step 2: Chain 1-click into B2B Website Leads & MX Email Enricher
 leads = api(
     "POST",
-    "https://api.apify.com/v2/acts/contemporary_bluesky~b2b-website-leads-contact-enricher/run-sync-get-dataset-items?memory=256",
+    "https://api.apify.com/v2/acts/apexfetch~b2b-website-leads-contact-enricher/run-sync-get-dataset-items?memory=256",
     {
         "inputDatasetId": signed_url,
         "maxDomains": 25,

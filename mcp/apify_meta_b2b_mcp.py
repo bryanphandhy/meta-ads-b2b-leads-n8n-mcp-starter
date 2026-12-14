@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone MIT MCP Server for Meta Winning Ads (EU DSA Reach) & MX-Verified B2B Website Leads.
 
-Connects Claude Desktop, Cursor, Windsurf, or any MCP client to two lightweight 256 MB Apify Actors
+Connects Claude Desktop, Cursor, Windsurf, or any MCP client to lightweight 256 MB ApexFetch Apify Actors
 via Apify's public Standby & REST APIs (requires APIFY_TOKEN env var; free $5/mo Apify credit supported).
 
 Install:
@@ -16,17 +16,18 @@ import json
 import os
 import time
 import urllib.parse
-from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("apify-meta-ads-b2b-leads")
 
-META_ACTOR = "contemporary_bluesky~meta-ad-library-winning-ads-scraper"
-B2B_ACTOR = "contemporary_bluesky~b2b-website-leads-contact-enricher"
-META_STANDBY = "https://contemporary-bluesky--meta-ad-library-winning-ads-scraper.apify.actor"
-B2B_STANDBY = "https://contemporary-bluesky--b2b-website-leads-contact-enricher.apify.actor"
+META_ACTOR = "apexfetch~meta-ad-library-winning-ads-scraper"
+B2B_ACTOR = "apexfetch~b2b-website-leads-contact-enricher"
+GOOGLE_ADS_ACTOR = "apexfetch~google-ads-transparency-scraper"
+META_STANDBY = "https://apexfetch--meta-ad-library-winning-ads-scraper.apify.actor"
+B2B_STANDBY = "https://apexfetch--b2b-website-leads-contact-enricher.apify.actor"
+GOOGLE_ADS_STANDBY = "https://apexfetch--google-ads-transparency-scraper.apify.actor"
 
 
 def _token() -> str:
@@ -76,6 +77,29 @@ def search_meta_winning_ads(
         )
         r.raise_for_status()
         return json.dumps(r.json(), indent=2, ensure_ascii=False)
+
+
+@mcp.tool()
+def search_google_ads_transparency(
+    query: str = "nike.com",
+    region: str = "DE",
+    ad_format: str = "ALL",
+    min_days_running: int = 0,
+    max_ads: int = 10,
+) -> str:
+    """Pull active Google Search, YouTube & Shopping ads with official EU/EEA impression reach, surface breakdown & Winning Ad scores."""
+    qs = urllib.parse.urlencode({
+        "query": query.strip(),
+        "region": region.upper(),
+        "adFormat": ad_format.upper(),
+        "minDaysRunning": max(0, min_days_running),
+        "maxAds": max(1, min(50, max_ads)),
+        "format": "md",
+    })
+    with httpx.Client(timeout=60) as client:
+        r = client.get(f"{GOOGLE_ADS_STANDBY}/?{qs}", headers=_headers())
+        r.raise_for_status()
+        return r.text
 
 
 @mcp.tool()
