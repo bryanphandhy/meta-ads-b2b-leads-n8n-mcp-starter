@@ -1,8 +1,8 @@
 # Meta Winning Ads (EU DSA Reach) to Verified B2B Leads — Live Benchmark Report
 
 Generated directly on **Apify Cloud (`256 MB` containers)** by chaining two lightweight Actors:
-1. **[Meta Ad Library & Winning Ads Scraper](https://apify.com/contemporary_bluesky/meta-ad-library-winning-ads-scraper)** (`45` active German/EU ads, **`45/45` EU DSA Reach populated**, `82.5 MB` peak RAM, `46.6s`, `$0.0011` platform compute)
-2. **[B2B Website Leads, Verified Emails & Tech Stack Enricher](https://apify.com/contemporary_bluesky/b2b-website-leads-contact-enricher)** (1-click chaining via signed dataset URL -> `8` active Meta advertiser domains enriched in `9.8s`, `77.3 MB` RAM + `11` B2B SaaS/E-Com benchmarks in `19.2s`, `86.1 MB` RAM)
+1. **[Meta Ad Library & Winning Ads Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper)** (`45` active German/EU ads, **`45/45` EU DSA Reach populated**, `82.5 MB` peak RAM, `46.6s`, `$0.0011` platform compute)
+2. **[B2B Website Leads, Verified Emails & Tech Stack Enricher](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)** (1-click chaining via signed dataset URL -> `8` active Meta advertiser domains enriched in `9.8s`, `77.3 MB` RAM + `11` B2B SaaS/E-Com benchmarks in `19.2s`, `86.1 MB` RAM)
 
 ## Key Empirical Findings
 
@@ -29,7 +29,7 @@ Generated directly on **Apify Cloud (`256 MB` containers)** by chaining two ligh
 ## Chained Advertiser & B2B SaaS Lead Enrichment Sample
 
 | Domain | Lead Score | Primary Email (Role-Ranked) | Mail Provider (Live MX) | Storefront | Paid Ad Pixels |
-| :--- | :-: | :--- | :--- | :-: | :--- |
+| :--- | :-: | :--- | :--- | :--- | :--- |
 | `schlosstorgelow.de` | `90/100` | `a.vlach@schlosstorgelow.de` | `Microsoft 365` | `—` | `Google Ads` |
 | `apify.com` | `75/100` | `hello@apify.com` | `Google Workspace` | `—` | `Google Tag Manager` |
 | `sizeer.de` | `70/100` | `kundendienst@sizeer.de` | `Custom / Self-Hosted MX` | `—` | `—` |
