@@ -1,0 +1,20 @@
+name: Stale Handle Guard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-stale-handles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fail if legacy handle appears anywhere in repo
+        run: |
+          if grep -RInE '[c]ontemporary[-_]bluesky' --exclude-dir=.git .; then
+            echo "::error::Found stale legacy handle reference. Use 'apexfetch' instead."
+            exit 1
+          fi
+          echo "OK: 0 stale handle references found."
