@@ -1,0 +1,105 @@
+{
+  "name": "Meta Winning Ads (EU DSA Reach) to MX-Verified B2B Leads Pipeline (Official Apify Node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (2 Minutes)\n1. Add your **Apify API** credential (`$5/mo` free tier: https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper).\n2. Step 1 extracts active Meta ads running `>= 14 days` with 100% EU DSA reach and decoded landing domains.\n3. Step 2 chains Step 1's `defaultDatasetId` straight into `apexfetch/b2b-website-leads-contact-enricher` for live DNS **MX / SPF / DMARC** email verification + 36 ad-pixel signals.\n4. Connect the final node to HubSpot, Google Sheets, Clay, or Slack.",
+        "height": 280,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-setup-meta",
+      "name": "Sticky Note — Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "sched-meta-1",
+      "name": "Weekly Competitor Ads Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 380]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": "apexfetch/meta-ad-library-winning-ads-scraper",
+        "customBody": "{\n  \"query\": \"skincare\",\n  \"country\": \"DE\",\n  \"activeStatus\": \"active\",\n  \"minDaysRunning\": 14,\n  \"maxAds\": 30,\n  \"includeEuTransparency\": true,\n  \"enrichLandingPages\": true,\n  \"sortOutputBy\": \"winning_score_desc\"\n}",
+        "memory": 256,
+        "waitForFinish": 180
+      },
+      "id": "apify-meta-2",
+      "name": "1. Scrape Active Meta Winning Ads (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [440, 380]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": "apexfetch/b2b-website-leads-contact-enricher",
+        "customBody": "={{ JSON.stringify({ inputDatasetId: $json.defaultDatasetId, maxDomains: 25, verifyMxRecords: true, detectTechAndPixels: true, onlyWithEmails: true, minLeadScore: 50 }) }}",
+        "memory": 256,
+        "waitForFinish": 180
+      },
+      "id": "apify-b2b-3",
+      "name": "2. Chain into MX-Verified B2B Leads Enricher (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [720, 380]
+    },
+    {
+      "parameters": {
+        "resource": "dataset",
+        "operation": "getItems",
+        "datasetId": "={{ $json.defaultDatasetId }}"
+      },
+      "id": "apify-ds-b2b-4",
+      "name": "3. Get Verified B2B Leads Dataset (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [1000, 380]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json).filter(d => d.hasVerifiedEmail);\nconst rows = items.slice(0, 20).map((d, i) => `${i+1}. [${d.b2bLeadQualityScore}/100] ${d.domain} — ${d.primaryEmail} (${d.emailProvider || 'MX OK'}) | Storefront: ${d.ecommercePlatform || 'Custom'}`);\nreturn [{ json: { verifiedLeadsCount: items.length, summary: `Verified Active Meta Advertisers (${items.length}):\\n\\n` + rows.join('\\n'), leads: items } }];"
+      },
+      "id": "code-meta-5",
+      "name": "Format Outbound Lead Sheet (Route to HubSpot/Sheets)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1260, 380]
+    }
+  ],
+  "connections": {
+    "Weekly Competitor Ads Trigger": {
+      "main": [[{"node": "1. Scrape Active Meta Winning Ads (Apify)", "type": "main", "index": 0}]]
+    },
+    "1. Scrape Active Meta Winning Ads (Apify)": {
+      "main": [[{"node": "2. Chain into MX-Verified B2B Leads Enricher (Apify)", "type": "main", "index": 0}]]
+    },
+    "2. Chain into MX-Verified B2B Leads Enricher (Apify)": {
+      "main": [[{"node": "3. Get Verified B2B Leads Dataset (Apify)", "type": "main", "index": 0}]]
+    },
+    "3. Get Verified B2B Leads Dataset (Apify)": {
+      "main": [[{"node": "Format Outbound Lead Sheet (Route to HubSpot/Sheets)", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
