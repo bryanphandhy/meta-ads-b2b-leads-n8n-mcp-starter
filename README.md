@@ -1,5 +1,7 @@
 # Meta Winning Ads (EU DSA Reach) -> MX-Verified B2B Leads Starter Kit
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-meta-ads-b2b-leads-n8n-mcp-starter-68a59031/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-meta-ads-b2b-leads-n8n-mcp-starter-68a59031)
+
 > **1-Command AI Agent Plugin (Claude Code, Cursor, Gemini CLI & `skills.sh`):** Install all ApexFetch Actors at once via [`bryanphandhy/apexfetch-agent-tools`](https://github.com/bryanphandhy/apexfetch-agent-tools) (`npx skills add bryanphandhy/apexfetch-agent-tools` or `gemini extensions install https://github.com/bryanphandhy/apexfetch-agent-tools`).
 
 > **MIT-licensed n8n workflow, Claude/Cursor MCP config, standalone Python FastMCP server, Python chaining script & real Apify Cloud benchmark dataset** by **ApexFetch Studio** linking **[Facebook Ads & Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper)** directly into **[Website Email Scraper & B2B Contact Extractor](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)** (plus **[Google Ads Transparency Center Scraper & API](https://apify.com/apexfetch/google-ads-transparency-scraper)**).
