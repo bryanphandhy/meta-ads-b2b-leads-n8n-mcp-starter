@@ -1,6 +1,9 @@
 # Meta Winning Ads (EU DSA Reach) -> MX-Verified B2B Leads Starter Kit
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-meta-ads-b2b-leads-n8n-mcp-starter-68a59031/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-meta-ads-b2b-leads-n8n-mcp-starter-68a59031)
+[![Free Live Sandbox](https://img.shields.io/badge/ApexFetch.cv-Free%20Live%20Sandbox-38bdf8?style=flat-square)](https://apexfetch.cv/tools/ad-spy.html)
+
+> **Try Live (No Login):** Test Meta Ad Library, Google Ads Transparency, YouTube transcripts, and DNS MX email checks in your browser at **[https://apexfetch.cv](https://apexfetch.cv/)** ([Free Ad Spy Tool](https://apexfetch.cv/tools/ad-spy.html) | [Free B2B MX Checker](https://apexfetch.cv/tools/b2b-mx-checker.html) | [API Comparison Guide](https://apexfetch.cv/alternatives/meta-google-ads-api.html)).
 
 > **1-Command AI Agent Plugin (Claude Code, Cursor, Gemini CLI & `skills.sh`):** Install all ApexFetch Actors at once via [`bryanphandhy/apexfetch-agent-tools`](https://github.com/bryanphandhy/apexfetch-agent-tools) (`npx skills add bryanphandhy/apexfetch-agent-tools` or `gemini extensions install https://github.com/bryanphandhy/apexfetch-agent-tools`).
 
@@ -65,4 +68,4 @@ curl -H "Authorization: Bearer $APIFY_TOKEN" \
 - [EU Google Ads Reach & Targeting Tracker](https://apify.com/apexfetch/google-ads-transparency-scraper/tasks/eu-google-ads-reach-tracker)
 - [YouTube Video Ads Transparency Spy](https://apify.com/apexfetch/google-ads-transparency-scraper/tasks/youtube-video-ads-spy)
 
-> **Free Tier Note:** Apify provides `$5/month` in free platform credits — and all APIs are also available on [RapidAPI](https://rapidapi.com/search/ApexFetch), [ZylaLabs](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714), and [api.market](https://api.market/store/apexfetch) with free starter tiers.
+> **Free Tier Note:** Try the live no-login sandbox at [https://apexfetch.cv](https://apexfetch.cv/). Apify provides `$5/month` in free platform credits, and all APIs are also available on [RapidAPI](https://rapidapi.com/search/ApexFetch), [ZylaLabs](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714), and [api.market](https://api.market/store/apexfetch) with free starter tiers.
