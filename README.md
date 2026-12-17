@@ -9,7 +9,7 @@
 
 > **MIT-licensed n8n workflow, Claude/Cursor MCP config, standalone Python FastMCP server, Python chaining script & real Apify Cloud benchmark dataset** by **ApexFetch Studio** linking **[Facebook Ads & Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper)** directly into **[Website Email Scraper & B2B Contact Extractor](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)** (plus **[Google Ads Transparency Center Scraper & API](https://apify.com/apexfetch/google-ads-transparency-scraper)**).
 
-> **Prefer Standard REST APIs?** All ApexFetch tools — including **Meta Ad Library**, **Facebook Video Ads Transcript & 3s Hooks**, **B2B Email MX Enricher**, **Google Ads Transparency**, **Instagram Reels Transcript**, and **TikTok Transcript** — are also live on **[RapidAPI](https://rapidapi.com/search/ApexFetch)**, **[ZylaLabs (+ MCP)](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714)**, and **[api.market](https://api.market/store/apexfetch)**.
+> **Prefer Standard REST APIs?** All ApexFetch tools — including **Meta Ad Library**, **Facebook Video Ads Transcript & 3s Hooks**, **B2B Email MX Enricher**, **Google Ads Transparency**, **Instagram Reels Transcript**, and **TikTok Transcript** — are also live on **[RapidAPI](https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance)**, **[ZylaLabs (+ MCP)](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714)**, and **[api.market](https://api.market/store/apexfetch)**.
 
 <p align="center">
   <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-ZjDVb8cvn9SX3CHcu-bFbCLhaPxI-winning_ads_preview.png" alt="Meta Winning Ads & EU DSA Reach Preview" width="49%" />
@@ -29,7 +29,7 @@ This starter kit chains lightweight **256 MB Apify Actors** (zero login required
 | **1. Winning Ads + EU Reach** | [Facebook Ads & Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) | `45` active ads, **`45/45` EU DSA Reach** (`2.03M` peak reach), `35` landing pages in `46.6s` (`82.5 MB` RAM) | `$0.60` → `$0.42` / 1K ads (`$0` on inactive) |
 | **2. MX-Verified B2B Leads** | [Website Email Scraper & B2B Contact Extractor](https://apify.com/apexfetch/b2b-website-leads-contact-enricher) | `8` chained advertisers in **`9.8s`** (`77.3 MB` RAM); `11` SaaS/E-Com domains in `19.2s` (`86.1 MB` RAM) | `$2.50` → `$1.75` / 1K domains + `$2.00` ONLY when verified email found |
 | **3. Google & YouTube Ads** | [Google Ads Transparency Center Scraper & API](https://apify.com/apexfetch/google-ads-transparency-scraper) | `20` EU ads + full Search/YouTube/Shopping reach & targeting in **`5.5s`** (`68 MB` RAM) | `$1.50` → `$1.00` / 1K ads (`$0` on filtered) |
-| **4. Video Ad Spoken Hooks** | [Facebook Video Ads Transcript API on RapidAPI](https://rapidapi.com/search/ApexFetch) | Transcribes active Meta video ads + 3s hooks & EU DSA reach in JSON | Freemium (`20` free/mo → Pro/Ultra) |
+| **4. Video Ad Spoken Hooks** | [Facebook Video Ads Transcript API on RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-facebook-video-ads-transcript-api) | Transcribes active Meta video ads + 3s hooks & EU DSA reach in JSON | Freemium (`20` free/mo → Pro/Ultra) |
 
 ## What's Inside This Repo
 
@@ -68,4 +68,4 @@ curl -H "Authorization: Bearer $APIFY_TOKEN" \
 - [EU Google Ads Reach & Targeting Tracker](https://apify.com/apexfetch/google-ads-transparency-scraper/tasks/eu-google-ads-reach-tracker)
 - [YouTube Video Ads Transparency Spy](https://apify.com/apexfetch/google-ads-transparency-scraper/tasks/youtube-video-ads-spy)
 
-> **Free Tier Note:** Try the live no-login sandbox at [https://apexfetch.cv](https://apexfetch.cv/). Apify provides `$5/month` in free platform credits, and all APIs are also available on [RapidAPI](https://rapidapi.com/search/ApexFetch), [ZylaLabs](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714), and [api.market](https://api.market/store/apexfetch) with free starter tiers.
+> **Free Tier Note:** Try the live no-login sandbox at [https://apexfetch.cv](https://apexfetch.cv/). Apify provides `$5/month` in free platform credits, and all APIs are also available on [RapidAPI](https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance), [ZylaLabs](https://zylalabs.com/api-marketplace/social+media+%26+networking/meta+ad+library+winning+ads+eu+reach+api/16714), and [api.market](https://api.market/store/apexfetch) with free starter tiers.
